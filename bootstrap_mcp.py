@@ -15,7 +15,7 @@ from pathlib import Path
 
 PLUGIN_DIR = Path(__file__).resolve().parent
 REQUIREMENTS = [
-    "mcp>=1.6.0",
+    "mcp>=1.6.0,<2",
     "httpx>=0.27.0",
     "pymupdf>=1.25.0",
 ]

@@ -140,7 +140,9 @@ def sanitize_payload(obj: Any, policy: dict[str, Any] | None = None) -> Any:
         for k, v in obj.items():
             ks = str(k)
             if _ROUTING_OR_ACCT_KEY_RE.search(ks):
-                if isinstance(v, (str, int)) and str(v).strip():
+                if isinstance(v, bool):
+                    cleaned[ks] = v
+                elif isinstance(v, (str, int)) and str(v).strip():
                     cleaned[ks] = mask_sensitive_value(str(v))
                 elif isinstance(v, dict):
                     cleaned[ks] = sanitize_payload(v, pol)

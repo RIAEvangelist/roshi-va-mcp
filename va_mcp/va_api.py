@@ -804,7 +804,7 @@ class VABridgeClient:
                     const targetReturn = {json.dumps(return_url or "")};
                     if (targetReturn && targetReturn.startsWith('/')) {{
                         const base = {json.dumps(target_url.rstrip("/"))};
-                        window.location.href = base + targetReturn;
+                        setTimeout(() => {{ window.location.href = base + targetReturn; }}, 150);
                     }}
                 }}
                 return r;

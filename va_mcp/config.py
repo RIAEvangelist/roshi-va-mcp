@@ -34,6 +34,8 @@ FORBIDDEN_AUTONOMOUS_ENDPOINTS: tuple[str, ...] = (
     "/v0/health_care_applications",
     "/v0/dependents_applications",
     "/v0/decision_review_evidence",
+    "/v0/caregivers_assistance_claims",
+    "/v0/form1010cg",
 )
 
 # Known VA Save-in-Progress form catalog (for validation & helpful UI labels)
@@ -52,6 +54,11 @@ KNOWN_VA_FORMS: dict[str, dict[str, str]] = {
         "title": "Application for CHAMPVA Benefits (VA Form 10-10d)",
         "url": "https://www.va.gov/family-and-caregiver-benefits/health-and-disability/champva/apply-form-10-10d/",
         "category": "healthcare",
+    },
+    "10-10CG": {
+        "title": "Application for the Program of Comprehensive Assistance for Family Caregivers (PCAFC · VA Form 10-10CG)",
+        "url": "https://www.va.gov/forms/10-10cg/apply-comprehensive-family-caregiver-program/",
+        "category": "caregiver",
     },
     "10-10EZ": {
         "title": "Application for Health Benefits (VA Form 10-10EZ)",

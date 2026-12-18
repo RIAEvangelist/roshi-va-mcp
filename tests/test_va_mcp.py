@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from va_mcp.config import is_forbidden_autonomous_write
+from va_mcp.config import KNOWN_VA_FORMS, is_forbidden_autonomous_write
 from va_mcp.dashboard import start_dashboard_background
 from va_mcp.hosting import (
     disable_intranet,
@@ -31,9 +31,12 @@ def test_forbidden_autonomous_submission_endpoints() -> None:
     assert is_forbidden_autonomous_write("POST", "https://api.va.gov/v0/pension_claims")
     assert is_forbidden_autonomous_write("POST", "https://api.va.gov/v0/disability_compensation_form/submit")
     assert is_forbidden_autonomous_write("PUT", "https://api.va.gov/v0/profile/direct_deposits")
+    assert is_forbidden_autonomous_write("POST", "https://api.va.gov/v0/caregivers_assistance_claims")
+    assert "10-10CG" in KNOWN_VA_FORMS
     # Reading and Save-in-Progress drafts are allowed
     assert not is_forbidden_autonomous_write("GET", "https://api.va.gov/v0/pension_claims")
     assert not is_forbidden_autonomous_write("PUT", "https://api.va.gov/v0/in_progress_forms/21P-527EZ")
+    assert not is_forbidden_autonomous_write("PUT", "https://api.va.gov/v0/in_progress_forms/10-10CG")
 
 
 def test_privacy_policy_masking_and_cli_lock(tmp_path: Path) -> None:

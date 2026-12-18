@@ -1,0 +1,33 @@
+{
+  "name": "roshi-va-mcp",
+  "displayName": "Roshi's U.S. Dept. of Veterans Affairs MCP",
+  "version": "0.1.0",
+  "description": "100% local U.S. Dept. of Veterans Affairs (VA.gov) MCP powered by TWiN's Bridge MV3 — Claims & Appeals, Disability Ratings, Benefit Letters, Payments, VAOS Appointments, My HealtheVet Secure Messaging, Human-in-the-Loop Save-in-Progress Form Assistant (21P-527EZ), SHA-256 SQLite FTS5 vault, CLI, and Studio dashboard.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-va-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-va-mcp",
+  "logo": "assets/logo.png",
+  "daemon": {
+    "port": 8821,
+    "hostname": "roshi.va.local",
+    "health_path": "/api/v1/health",
+    "args": [
+      "-m",
+      "va_mcp.cli",
+      "hosting",
+      "serve",
+      "--port",
+      "8821"
+    ]
+  },
+  "suggestedPrompts": [
+    "Connect my signed-in VA.gov Chrome session via TWiN's Bridge and run va_doctor",
+    "Sync my VA claims, appeals, disability rating, official letters, payments, appointments, secure messages, and in-progress forms into my local SHA-256 FTS5 vault",
+    "Inspect my in-progress VA Form 21P-527EZ Veterans Pension application and show remaining fields",
+    "Download my official VA Benefit Summary letter into my local SHA-256 vault",
+    "Open Roshi's VA Studio at https://roshi.va.local/"
+  ]
+}

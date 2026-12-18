@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Capabilities — Roshi's VA MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<style>
+:root{--bg:#08101c;--card:#101f35;--border:rgba(212,168,83,.25);--gold2:#f3d58d;--cyan:#38bdf8;--text:#e6edf7;--muted:#93a6c2}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(8,16,28,.95)}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-left:16px}
+nav a.active,nav a:hover{color:var(--gold2)}
+main{max-width:960px;margin:0 auto;padding:28px 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+h1,h2{color:var(--gold2);margin-top:0}
+li{color:var(--muted);margin-bottom:8px;line-height:1.5}
+code{color:var(--cyan)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" style="color:var(--gold2);margin-left:0">Roshi's VA MCP</a>
+  <div><a href="index.html">Overview</a><a class="active" href="capabilities.html">Capabilities</a><a href="security.html">Security &amp; Privacy</a><a href="setup.html">Setup &amp; CLI</a><a href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub</a></div>
+</nav>
+<main>
+  <h1>Capabilities &amp; MCP Tools</h1>
+  <div class="panel">
+    <h2>Live VA.gov Sync &amp; Local SHA-256 FTS5 Vault</h2>
+    <ul>
+      <li><code>connect_va_browser</code> — Attaches via TWiN's Bridge MV3 to your signed-in Chrome/Edge profile and refreshes VA.gov SiS tokens automatically.</li>
+      <li><code>sync_va_portal</code> — Syncs Claims, Appeals, Disability Ratings, Benefit Letters, Payments, Debts, VAOS Appointments, My HealtheVet Secure Messages, and Save-in-Progress Forms.</li>
+      <li><code>search_va_vault</code> — Full-text SQLite FTS5 search across all synced VA records and imported PDFs.</li>
+      <li><code>download_va_letter</code> &amp; <code>import_va_document</code> — Downloads official VA Benefit Letter PDFs and vaults local DD-214s, Blue Button files, or clinician support letters with SHA-256 hashes.</li>
+      <li><code>export_va_archive</code> — Produces masked, SHA-256 verified JSON + Markdown export bundles.</li>
+    </ul>
+  </div>
+  <div class="panel" id="forms">
+    <h2>Human-in-the-Loop Save-in-Progress Form Assistant</h2>
+    <ul>
+      <li><code>get_in_progress_form</code> — Inspects live VA Save-in-Progress applications (<code>21P-527EZ</code>, <code>10-10D-EXTENDED</code>, <code>21-526EZ</code>) and snapshots them locally.</li>
+      <li><code>update_in_progress_form</code> — Stages form updates with <code>dry_run=True</code> preview, takes a pre-write SHA-256 backup snapshot, and saves in progress only when <code>dry_run=False, confirm=True</code>.</li>
+      <li><code>inspect_live_va_page</code> — Inspects live VA Design System (<code>va-*</code>) web component fields on open VA.gov tabs.</li>
+      <li><code>stage_secure_message_draft</code> — Dry-run-safe My HealtheVet Secure Message draft creator.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

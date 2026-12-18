@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Security &amp; Privacy — Roshi's VA MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<style>
+:root{--bg:#08101c;--card:#101f35;--border:rgba(212,168,83,.25);--gold2:#f3d58d;--cyan:#38bdf8;--text:#e6edf7;--muted:#93a6c2}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(8,16,28,.95)}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-left:16px}
+nav a.active,nav a:hover{color:var(--gold2)}
+main{max-width:960px;margin:0 auto;padding:28px 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+h1,h2{color:var(--gold2);margin-top:0}
+li{color:var(--muted);margin-bottom:8px;line-height:1.55}
+code{color:var(--cyan)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" style="color:var(--gold2);margin-left:0">Roshi's VA MCP</a>
+  <div><a href="index.html">Overview</a><a href="capabilities.html">Capabilities</a><a class="active" href="security.html">Security &amp; Privacy</a><a href="setup.html">Setup &amp; CLI</a><a href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub</a></div>
+</nav>
+<main>
+  <h1>Security, Privacy &amp; Human-in-the-Loop Safety</h1>
+  <div class="panel">
+    <h2>Non-Negotiable Safety Invariants</h2>
+    <ul>
+      <li><strong>No Federal Password or MFA Automation:</strong> Never collects Login.gov, ID.me, or DS Logon credentials and never bypasses 2FA/CAPTCHAs.</li>
+      <li><strong>Human-Only Final Submission:</strong> Autonomous calls to final VA claim/pension submission endpoints and direct-deposit changes are hard-blocked in code.</li>
+      <li><strong>Automatic SSN &amp; Bank Masking:</strong> Masks SSNs (<code>•••-••-1234</code>), routing/account numbers, and tokens across chat previews, audit logs, and archives.</li>
+      <li><strong>CLI-Lockable Privacy Policy:</strong> Lock privacy rules locally via <code>roshi-va-cli privacy lock</code> so AI tools cannot weaken ignore or masking settings.</li>
+      <li><strong>Local-Only Default:</strong> Runs on <code>127.0.0.1</code> via <code>https://roshi.va.local/</code>. Intranet (LAN) access is strictly opt-in with mandatory Bearer auth.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

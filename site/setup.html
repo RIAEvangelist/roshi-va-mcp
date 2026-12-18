@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Setup &amp; CLI — Roshi's VA MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<style>
+:root{--bg:#08101c;--card:#101f35;--border:rgba(212,168,83,.25);--gold2:#f3d58d;--cyan:#38bdf8;--text:#e6edf7;--muted:#93a6c2}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(8,16,28,.95)}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-left:16px}
+nav a.active,nav a:hover{color:var(--gold2)}
+main{max-width:960px;margin:0 auto;padding:28px 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+h1,h2{color:var(--gold2);margin-top:0}
+pre{background:#060c16;border:1px solid rgba(56,189,248,.22);border-radius:10px;padding:14px;overflow:auto;color:#cbd5e1;font-size:13px}
+p{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" style="color:var(--gold2);margin-left:0">Roshi's VA MCP</a>
+  <div><a href="index.html">Overview</a><a href="capabilities.html">Capabilities</a><a href="security.html">Security &amp; Privacy</a><a class="active" href="setup.html">Setup &amp; CLI</a><a href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub</a></div>
+</nav>
+<main>
+  <h1>Setup &amp; CLI Guide (Hermes, Antigravity, Codex, Claude Code, VS Code)</h1>
+  <div class="panel">
+    <h2>MCP Configuration (Zero-Touch Bootstrap)</h2>
+    <p>Works across Hermes, OpenClaw, goose, Antigravity, Codex, Claude Code, and VS Code:</p>
+    <pre>{
+  "mcpServers": {
+    "roshi-va-mcp": {
+      "command": "python",
+      "args": ["bootstrap_mcp.py"]
+    }
+  }
+}</pre>
+  </div>
+  <div class="panel">
+    <h2>Standalone CLI</h2>
+    <pre>pip install -e .
+roshi-va-cli doctor
+roshi-va-cli connect --profile Default
+roshi-va-cli sync
+roshi-va-cli form get 21P-527EZ
+roshi-va-cli search "pension"
+roshi-va-cli hosting open-dashboard</pre>
+  </div>
+</main>
+</body>
+</html>

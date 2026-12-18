@@ -1,0 +1,7 @@
+{
+  "name": "roshi-va-mcp",
+  "version": "0.1.0",
+  "description": "100% local U.S. Dept. of Veterans Affairs (VA.gov) MCP powered by TWiN's Bridge MV3.",
+  "author": "RIAEvangelist (Roshi)",
+  "license": "MIT"
+}

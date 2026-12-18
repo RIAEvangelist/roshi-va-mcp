@@ -1,0 +1,7 @@
+{
+  "name": "roshi-va-mcp",
+  "version": "0.1.0",
+  "description": "100% local U.S. Dept. of Veterans Affairs (VA.gov) MCP powered by TWiN's Bridge MV3 with SHA-256 FTS5 vault and Human-in-the-Loop Form Assistant.",
+  "author": { "name": "RIAEvangelist (Roshi)" },
+  "license": "MIT"
+}

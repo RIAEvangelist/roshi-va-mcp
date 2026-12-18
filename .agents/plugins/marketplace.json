@@ -1,0 +1,10 @@
+{
+  "name": "roshi-va-mcp",
+  "plugins": [
+    {
+      "name": "roshi-va-mcp",
+      "source": "./",
+      "description": "100% local U.S. Dept. of Veterans Affairs (VA.gov) MCP powered by TWiN's Bridge MV3."
+    }
+  ]
+}

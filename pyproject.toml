@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roshi-va-mcp"
+version = "0.1.0"
+description = "Roshi's U.S. Dept. of Veterans Affairs MCP — 100% local VA.gov archive & form assistant powered by TWiN's Bridge MV3 with Claims, Appeals, Ratings, Benefit Letters, Payments, Appointments, My HealtheVet Secure Messaging, Save-in-Progress Forms (21P-527EZ), SHA-256 SQLite FTS5 vault, CLI, and Studio dashboard."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "RIAEvangelist (Roshi)" },
+]
+keywords = [
+    "va",
+    "veterans-affairs",
+    "va-gov",
+    "veterans-benefits",
+    "va-pension",
+    "21p-527ez",
+    "my-healthevet",
+    "twin-bridge",
+    "fts5",
+    "sha256",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "hermes",
+    "antigravity",
+    "claude",
+    "codex",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "mcp>=1.6.0",
+    "httpx>=0.27.0",
+    "pymupdf>=1.25.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://riaevangelist.github.io/roshi-va-mcp/"
+Documentation = "https://riaevangelist.github.io/roshi-va-mcp/"
+Repository = "https://github.com/RIAEvangelist/roshi-va-mcp"
+Issues = "https://github.com/RIAEvangelist/roshi-va-mcp/issues"
+
+[project.scripts]
+roshi-va-mcp = "va_mcp.server:main"
+roshi-va-cli = "va_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["va_mcp*"]

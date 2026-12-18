@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Roshi's U.S. Dept. of Veterans Affairs MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<style>
+:root{--bg:#08101c;--card:#101f35;--border:rgba(212,168,83,.25);--gold:#d4a853;--gold2:#f3d58d;--cyan:#38bdf8;--text:#e6edf7;--muted:#93a6c2}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at 20% 0%,#132645 0%,var(--bg) 55%);color:var(--text)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(8,16,28,.92);position:sticky;top:0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--gold2);text-decoration:none}
+nav img{width:34px;height:34px;object-fit:contain}
+nav .links{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover,nav a.active{color:var(--gold2)}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+.hero{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:24px}
+.hero img{width:100%;height:auto;display:block;object-fit:contain;background:#08101c}
+.hero-body{padding:22px 26px}
+h1{margin:0 0 8px;color:var(--gold2);font-size:28px}
+p{color:var(--muted);line-height:1.6}
+.notice{border-left:3px solid var(--cyan);background:rgba(56,189,248,.08);padding:12px 16px;border-radius:8px;margin:16px 0;font-size:14px;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:var(--gold)}
+.card h3{margin:0 0 6px;color:var(--gold2);font-size:16px}
+.card p{margin:0;font-size:13.5px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:9px 15px;border-radius:9px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:600;font-size:13.5px;background:#152843}
+.btn.primary{background:linear-gradient(135deg,#c9973b,#d4a853);color:#08101c;border-color:var(--gold2)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's VA MCP</a>
+  <div class="links">
+    <a class="active" href="index.html">Overview</a>
+    <a href="capabilities.html">Capabilities</a>
+    <a href="security.html">Security &amp; Privacy</a>
+    <a href="setup.html">Setup &amp; CLI</a>
+    <a href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub</a>
+  </div>
+</nav>
+<main>
+  <div class="hero">
+    <img src="assets/roshi-va-mcp-header.png" alt="Roshi's U.S. Dept. of Veterans Affairs MCP" />
+    <div class="hero-body">
+      <h1>Roshi's U.S. Dept. of Veterans Affairs MCP</h1>
+      <p>100% local VA.gov archive, claims &amp; healthcare tracker, and Human-in-the-Loop Save-in-Progress Form Assistant (including VA Form 21P-527EZ) — powered by TWiN's Bridge MV3 with first-class support for Hermes, Antigravity, Codex, Claude Code, VS Code, and custom scripts.</p>
+      <div class="notice"><strong>100% Local-First:</strong> Runs strictly on your own machine or private server. Never a cloud SaaS. All Veteran records stay under your OS-native <code>TWiN/Roshi-MCP/va/</code> vault with automatic SSN &amp; bank masking.</div>
+      <div class="btn-row">
+        <a class="btn primary" href="setup.html">Quick Install</a>
+        <a class="btn" href="capabilities.html">Explore Tools</a>
+        <a class="btn" href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub Repo</a>
+        <a class="btn" href="https://pypi.org/project/roshi-va-mcp/">PyPI</a>
+        <a class="btn" href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-va-mcp">Glama</a>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <a class="card" href="capabilities.html"><h3>VA.gov Portal Sync &amp; FTS5</h3><p>Sync Claims, Appeals, Disability Ratings, Letters, Payments, Appointments, Secure Messages &amp; Forms into SHA-256 SQLite FTS5.</p></a>
+    <a class="card" href="capabilities.html#forms"><h3>Form 21P-527EZ Assistant</h3><p>Read and stage updates to VA Save-in-Progress forms with automatic pre-write SHA-256 snapshots and human-only final submit.</p></a>
+    <a class="card" href="security.html"><h3>Human-in-the-Loop Gov Auth</h3><p>Auto-refreshes VA SiS tokens inside your real signed-in browser; pauses cleanly for Login.gov / ID.me MFA.</p></a>
+    <a class="card" href="setup.html"><h3>Studio at roshi.va.local</h3><p>Zero-Node Roshi Studio dashboard with Zen Mokugyo loader, local-only default, and opt-in Bearer LAN QR sharing.</p></a>
+  </div>
+</main>
+<footer>100% Local-First · MIT License · <a href="https://github.com/RIAEvangelist/roshi-va-mcp" style="color:var(--cyan)">github.com/RIAEvangelist/roshi-va-mcp</a></footer>
+</body>
+</html>

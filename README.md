@@ -1,7 +1,7 @@
 <!-- mcp-name: io.github.RIAEvangelist/roshi-va-mcp -->
 
 <p align="center">
-  <a href="https://riaevangelist.github.io/roshi-va-mcp/">
+  <a href="site/index.html">
     <img src="assets/roshi-va-mcp-header.png" alt="Roshi's U.S. Dept. of Veterans Affairs MCP Sanctuary Banner" width="100%" />
   </a>
 </p>
@@ -13,10 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://riaevangelist.github.io/roshi-va-mcp/">Documentation Site</a> ·
-  <a href="https://riaevangelist.github.io/roshi-va-mcp/capabilities.html">Capabilities</a> ·
-  <a href="https://riaevangelist.github.io/roshi-va-mcp/security.html">Security &amp; Privacy</a> ·
-  <a href="https://riaevangelist.github.io/roshi-va-mcp/setup.html">Setup &amp; CLI</a> ·
+  <a href="site/index.html">Documentation Site</a> ·
+  <a href="site/capabilities.html">Capabilities</a> ·
+  <a href="site/security.html">Security &amp; Privacy</a> ·
+  <a href="site/setup.html">Setup &amp; CLI</a> ·
+  <a href="https://roshi.thewizardnexus.com/"><strong>Roshi Storefront</strong></a> &middot;
+  <a href="https://thewizardnexus.com/"><strong>The Wizard Nexus</strong></a> &middot;
   <a href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub Repository</a>
 </p>
 
@@ -91,6 +93,20 @@ roshi-va-cli hosting open-dashboard
 - **Cross-AI Coordination:** Publishes watch alerts to `roshi-agent-board-mcp` (`https://roshi.board.local/`) and spoken attention alerts to `roshi-speech-mcp` (`https://roshi.speech.local/`).
 - **Local AI Model Delegation:** Delegates any optional local LLM workloads cleanly through `roshi-environment-mcp` (`https://roshi.env.local/`) or `roshi-model-manager-mcp` (`https://roshi.models.local/`).
 
+## Accessibility & Internationalization (WAI-ARIA 1.2 + 10 Locales)
+
+The documentation site and local status/intranet UI ([`site/app.js`](site/app.js), [`va_mcp/dashboard.py`](va_mcp/dashboard.py), [`va_mcp/hosting.py`](va_mcp/hosting.py), [`va_mcp/lan_share.py`](va_mcp/lan_share.py)) provide accessible, localized interfaces:
+- **WAI-ARIA 1.2 & Keyboard Ergonomics:** Semantic landmarks, skip-to-content navigation, accessible labels/status announcements, responsive mobile layouts, and keyboard focus management.
+- **10 Languages with RTL Support (`Intl.Locale`):** Browser auto-detection and switcher support for `en`, `es`, `zh-Hans`, `hi`, `ar` (RTL `dir="rtl"`), `pt`, `fr`, `ja`, `ko`, `de`.
+
+## The Wizard Nexus & Roshi Ecosystem
+
+**Roshi's VA MCP** (`v0.1.0`) is built by **RIAEvangelist (Roshi)** as part of **The Wizard Nexus (TWiN)** local-first U.S. Dept. of Veterans Affairs archive and human-assisted claims ecosystem:
+- **The Wizard Nexus:** [https://thewizardnexus.com/](https://thewizardnexus.com/) | **Technology & Architecture:** [https://thewizardnexus.com/technology.html](https://thewizardnexus.com/technology.html)
+- **Roshi MCP Environment & Storefront:** [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
+- **Companion TWiN Platforms:** **Redress** ([https://redress.thewizardnexus.com/](https://redress.thewizardnexus.com/)) | **Sentinel** ([https://sentinel.thewizardnexus.com/](https://sentinel.thewizardnexus.com/)) | **PreCrisis** ([https://precrisis.ai/](https://precrisis.ai/))
+- **Local Documentation Site Source:** [site/index.html](site/index.html) (`https://roshi.va.local/` Studio)
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE). Commercial storefront and ecosystem information: [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/).

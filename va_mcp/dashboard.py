@@ -39,7 +39,7 @@ from .hosting import (
     rotate_token,
     verify_bearer_token,
 )
-from .lan_share import bind_http_server_with_fallback, wrap_handler_with_lan_share
+from .lan_share import bind_http_server_with_fallback, enforce_handler_http_security, wrap_handler_with_lan_share
 from .policy import load_policy
 from .roshi_ecosystem import get_ecosystem_status, register_with_server_manager
 from .va_api import VABridgeClient
@@ -550,6 +550,44 @@ def _make_handler(vault: VAVault, port: int) -> type[BaseHTTPRequestHandler]:
         def log_message(self, format: str, *args: Any) -> None:
             return
 
+        def send_response(self, code: int, message: str | None = None) -> None:
+            self._rsh_nosniff_sent = False
+            super().send_response(code, message)
+
+        def send_header(self, keyword: str, value: str) -> None:
+            if str(keyword or "").strip().lower() == "x-content-type-options":
+                self._rsh_nosniff_sent = True
+            super().send_header(keyword, value)
+
+        def end_headers(self) -> None:
+            if not getattr(self, "_rsh_capturing_html", False):
+                if not getattr(self, "_rsh_nosniff_sent", False):
+                    self._rsh_nosniff_sent = True
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                if (
+                    not getattr(self, "_rsh_cors_injected", False)
+                    and getattr(self, "_rsh_cors_origin", None)
+                ):
+                    self._rsh_cors_injected = True
+                    self.send_header("Access-Control-Allow-Origin", str(self._rsh_cors_origin))
+                    self.send_header("Vary", "Origin")
+                    self.send_header("Access-Control-Allow-Credentials", "true")
+            super().end_headers()
+
+        def _enforce_http_security(self, method: str, path: str) -> bool:
+            cfg = load_hosting_config(vault.state_dir, port=port)
+            return enforce_handler_http_security(
+                self,
+                method,
+                path,
+                local_hostname=CANONICAL_HOSTNAME,
+                intranet_enabled=(str(cfg.get("mode") or "local_only") == "intranet"),
+            )
+
+        def do_OPTIONS(self) -> None:
+            path = urllib.parse.urlparse(self.path).path
+            self._enforce_http_security("OPTIONS", path)
+
         def _is_loopback(self) -> bool:
             return is_loopback_request(self.client_address[0] if self.client_address else "", self.headers)
 
@@ -603,6 +641,8 @@ def _make_handler(vault: VAVault, port: int) -> type[BaseHTTPRequestHandler]:
             parsed = urllib.parse.urlparse(self.path)
             path = parsed.path
             qs = urllib.parse.parse_qs(parsed.query)
+            if not self._enforce_http_security("GET", path):
+                return
 
             if path == "/api/v1/health":
                 self._send_json(
@@ -695,6 +735,8 @@ def _make_handler(vault: VAVault, port: int) -> type[BaseHTTPRequestHandler]:
         def do_POST(self) -> None:
             parsed = urllib.parse.urlparse(self.path)
             path = parsed.path
+            if not self._enforce_http_security("POST", path):
+                return
             body = self._read_json_body()
 
             if not self._check_auth(host_only=True):

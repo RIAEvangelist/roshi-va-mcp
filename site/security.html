@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Security &amp; Privacy — Roshi's VA MCP</title>
 <link rel="icon" type="image/png" href="assets/logo.png" />
-<style>
-:root{--bg:#08101c;--card:#101f35;--border:rgba(212,168,83,.25);--gold2:#f3d58d;--cyan:#38bdf8;--text:#e6edf7;--muted:#93a6c2}
-body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(8,16,28,.95)}
-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-left:16px}
-nav a.active,nav a:hover{color:var(--gold2)}
-main{max-width:960px;margin:0 auto;padding:28px 20px}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
-h1,h2{color:var(--gold2);margin-top:0}
-li{color:var(--muted);margin-bottom:8px;line-height:1.55}
-code{color:var(--cyan)}
-</style>
+<link rel="stylesheet" href="styles.css" />
+<script src="app.js" defer></script>
 </head>
 <body>
-<nav>
-  <a href="index.html" style="color:var(--gold2);margin-left:0">Roshi's VA MCP</a>
-  <div><a href="index.html">Overview</a><a href="capabilities.html">Capabilities</a><a class="active" href="security.html">Security &amp; Privacy</a><a href="setup.html">Setup &amp; CLI</a><a href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub</a></div>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_main">Skip to main content</a>
+<header class="site-header">
+<nav aria-label="Primary navigation">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Roshi's VA MCP Logo" />Roshi's VA MCP</a>
+  <div class="links">
+    <a href="index.html" data-i18n="nav_home">Overview</a>
+    <a href="capabilities.html" data-i18n="nav_capabilities">Capabilities</a>
+    <a class="active" aria-current="page" href="security.html" data-i18n="nav_security">Security &amp; Privacy</a>
+    <a href="setup.html" data-i18n="nav_setup">Setup &amp; CLI</a>
+    <a href="https://github.com/RIAEvangelist/roshi-va-mcp" data-i18n="nav_github">GitHub</a>
+    <label class="sr-only" for="site-lang-select" data-i18n="lang_label">Language</label>
+    <select id="site-lang-select" class="site-lang-select" aria-label="Language"></select>
+  </div>
 </nav>
-<main>
+</header>
+<main id="main-content" tabindex="-1">
   <h1>Security, Privacy &amp; Human-in-the-Loop Safety</h1>
   <div class="panel">
     <h2>Non-Negotiable Safety Invariants</h2>
@@ -36,5 +37,6 @@ code{color:var(--cyan)}
     </ul>
   </div>
 </main>
+<footer>100% Local-First · MIT License · <a href="https://github.com/RIAEvangelist/roshi-va-mcp">github.com/RIAEvangelist/roshi-va-mcp</a></footer>
 </body>
 </html>

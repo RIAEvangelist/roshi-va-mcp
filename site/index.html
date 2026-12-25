@@ -5,46 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Roshi's U.S. Dept. of Veterans Affairs MCP</title>
 <link rel="icon" type="image/png" href="assets/logo.png" />
-<style>
-:root{--bg:#08101c;--card:#101f35;--border:rgba(212,168,83,.25);--gold:#d4a853;--gold2:#f3d58d;--cyan:#38bdf8;--text:#e6edf7;--muted:#93a6c2}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at 20% 0%,#132645 0%,var(--bg) 55%);color:var(--text)}
-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(8,16,28,.92);position:sticky;top:0}
-nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--gold2);text-decoration:none}
-nav img{width:34px;height:34px;object-fit:contain}
-nav .links{display:flex;gap:16px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
-nav a:hover,nav a.active{color:var(--gold2)}
-main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
-.hero{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:24px}
-.hero img{width:100%;height:auto;display:block;object-fit:contain;background:#08101c}
-.hero-body{padding:22px 26px}
-h1{margin:0 0 8px;color:var(--gold2);font-size:28px}
-p{color:var(--muted);line-height:1.6}
-.notice{border-left:3px solid var(--cyan);background:rgba(56,189,248,.08);padding:12px 16px;border-radius:8px;margin:16px 0;font-size:14px;color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-decoration:none;color:inherit;display:block}
-.card:hover{border-color:var(--gold)}
-.card h3{margin:0 0 6px;color:var(--gold2);font-size:16px}
-.card p{margin:0;font-size:13.5px}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn{padding:9px 15px;border-radius:9px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:600;font-size:13.5px;background:#152843}
-.btn.primary{background:linear-gradient(135deg,#c9973b,#d4a853);color:#08101c;border-color:var(--gold2)}
-footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px;border-top:1px solid var(--border)}
-</style>
+<link rel="stylesheet" href="styles.css" />
+<script src="app.js" defer></script>
 </head>
 <body>
-<nav>
-  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's VA MCP</a>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_main">Skip to main content</a>
+<header class="site-header">
+<nav aria-label="Primary navigation">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Roshi's VA MCP Logo" />Roshi's VA MCP</a>
   <div class="links">
-    <a class="active" href="index.html">Overview</a>
-    <a href="capabilities.html">Capabilities</a>
-    <a href="security.html">Security &amp; Privacy</a>
-    <a href="setup.html">Setup &amp; CLI</a>
-    <a href="https://github.com/RIAEvangelist/roshi-va-mcp">GitHub</a>
+    <a class="active" aria-current="page" href="index.html" data-i18n="nav_home">Overview</a>
+    <a href="capabilities.html" data-i18n="nav_capabilities">Capabilities</a>
+    <a href="security.html" data-i18n="nav_security">Security &amp; Privacy</a>
+    <a href="setup.html" data-i18n="nav_setup">Setup &amp; CLI</a>
+    <a href="https://github.com/RIAEvangelist/roshi-va-mcp" data-i18n="nav_github">GitHub</a>
+    <label class="sr-only" for="site-lang-select" data-i18n="lang_label">Language</label>
+    <select id="site-lang-select" class="site-lang-select" aria-label="Language"></select>
   </div>
 </nav>
-<main>
+</header>
+<main id="main-content" tabindex="-1">
   <div class="hero">
     <img src="assets/roshi-va-mcp-header.png" alt="Roshi's U.S. Dept. of Veterans Affairs MCP" />
     <div class="hero-body">

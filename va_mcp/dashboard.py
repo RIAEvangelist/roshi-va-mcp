@@ -64,7 +64,12 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   --text:#e6edf7; --muted:#93a6c2;
 }
 *{box-sizing:border-box}
+html,body{max-inline-size:100%;overflow-x:hidden}
 body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:radial-gradient(circle at 18% 0%,#122544 0%,var(--bg) 52%);color:var(--text);min-height:100vh}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;inset-inline-start:12px;top:-120px;z-index:120;background:var(--gold-soft);color:#08101c;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 a{color:var(--cyan);text-decoration:none}
 a:hover{text-decoration:underline}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;background:rgba(8,16,28,.9);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
@@ -87,8 +92,9 @@ a:hover{text-decoration:underline}
 .nav-btn:hover{background:rgba(212,168,83,.09);color:var(--text)}
 .nav-btn.active{background:rgba(212,168,83,.16);border-color:var(--border);color:var(--gold-soft)}
 .nav-count{font-size:11px;background:rgba(56,189,248,.14);color:var(--cyan);padding:2px 7px;border-radius:999px}
-.main{padding:20px 24px;max-width:1360px}
+.main{padding:20px 24px;max-width:1360px;min-width:0;max-inline-size:100%}
 .hero-banner{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--card);margin-bottom:18px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+.hero-copy,.panel,.kpi,.row,.row>div,.row-title,.row-sub,.search-bar,pre.code{min-width:0;max-inline-size:100%;overflow-wrap:anywhere}
 .hero-copy{padding:18px 22px}
 .hero-copy h2{margin:0 0 6px;color:var(--gold-soft);font-size:20px}
 .hero-copy p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
@@ -125,10 +131,12 @@ pre.code{background:#060c16;border:1px solid rgba(56,189,248,.22);border-radius:
 @keyframes rippleOut{0%{transform:scale(.5);opacity:0}35%{transform:scale(.7);opacity:.9}100%{transform:scale(1.8);opacity:0}}
 .install-modal{position:fixed;right:20px;bottom:20px;background:#0d192b;border:1px solid var(--gold);border-radius:14px;padding:14px 16px;max-width:340px;box-shadow:0 14px 40px rgba(0,0,0,.6);display:none;z-index:45}
 .install-modal.show{display:block}
-@media(max-width:860px){.shell{grid-template-columns:1fr}.hero-banner{grid-template-columns:1fr}}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--border)}.nav-btn{width:auto}.hero-banner{grid-template-columns:1fr}.main{padding:16px 14px}}
+@media(max-width:520px){.topbar{flex-wrap:wrap;padding:10px 14px}.grid{grid-template-columns:1fr}.panel{padding:14px}.row{flex-direction:column}.search-bar{flex-direction:column}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <div class="brand">
     <img src="/assets/logo.png" alt="Roshi VA MCP" />
@@ -138,28 +146,28 @@ pre.code{background:#060c16;border:1px solid rgba(56,189,248,.22);border-radius:
     </div>
   </div>
   <div class="top-actions">
-    <span id="vaAuthPill" class="pill warn">Checking VA.gov…</span>
-    <span id="hostingPill" class="pill cyan">LOCAL ONLY</span>
-    <button class="btn cyan" onclick="verifySession()">Verify VA Session</button>
-    <button class="btn primary" onclick="syncPortal()">Sync VA.gov</button>
+    <span id="vaAuthPill" class="pill warn" role="status" aria-live="polite">Checking VA.gov…</span>
+    <span id="hostingPill" class="pill cyan" role="status" aria-live="polite">LOCAL ONLY</span>
+    <button type="button" class="btn cyan" onclick="verifySession()">Verify VA Session</button>
+    <button type="button" class="btn primary" onclick="syncPortal()">Sync VA.gov</button>
   </div>
 </header>
 
 <div class="shell">
-  <aside class="sidebar">
-    <button class="nav-btn active" data-tab="overview" onclick="showTab('overview',this)">Overview</button>
-    <button class="nav-btn" data-tab="forms" onclick="showTab('forms',this)">Forms (21P-527EZ) <span id="cnt-forms" class="nav-count">0</span></button>
-    <button class="nav-btn" data-tab="claims" onclick="showTab('claims',this)">Claims & Appeals <span id="cnt-claims" class="nav-count">0</span></button>
-    <button class="nav-btn" data-tab="appointments" onclick="showTab('appointments',this)">Appointments <span id="cnt-appointments" class="nav-count">0</span></button>
-    <button class="nav-btn" data-tab="messages" onclick="showTab('messages',this)">Secure Messages <span id="cnt-messages" class="nav-count">0</span></button>
-    <button class="nav-btn" data-tab="letters" onclick="showTab('letters',this)">Letters & Payments <span id="cnt-letters" class="nav-count">0</span></button>
-    <button class="nav-btn" data-tab="search" onclick="showTab('search',this)">FTS5 Vault Search</button>
-    <button class="nav-btn" data-tab="hosting" onclick="showTab('hosting',this)">Hosting & LAN QR</button>
-    <button class="nav-btn" data-tab="connect" onclick="showTab('connect',this)">Connect Any AI</button>
+  <aside class="sidebar" role="tablist" aria-label="VA Studio sections">
+    <button type="button" id="nav-overview" role="tab" aria-selected="true" aria-controls="tab-overview" tabindex="0" class="nav-btn active" data-tab="overview" onclick="showTab('overview',this)">Overview</button>
+    <button type="button" id="nav-forms" role="tab" aria-selected="false" aria-controls="tab-forms" tabindex="-1" class="nav-btn" data-tab="forms" onclick="showTab('forms',this)">Forms (21P-527EZ) <span id="cnt-forms" class="nav-count">0</span></button>
+    <button type="button" id="nav-claims" role="tab" aria-selected="false" aria-controls="tab-claims" tabindex="-1" class="nav-btn" data-tab="claims" onclick="showTab('claims',this)">Claims & Appeals <span id="cnt-claims" class="nav-count">0</span></button>
+    <button type="button" id="nav-appointments" role="tab" aria-selected="false" aria-controls="tab-appointments" tabindex="-1" class="nav-btn" data-tab="appointments" onclick="showTab('appointments',this)">Appointments <span id="cnt-appointments" class="nav-count">0</span></button>
+    <button type="button" id="nav-messages" role="tab" aria-selected="false" aria-controls="tab-messages" tabindex="-1" class="nav-btn" data-tab="messages" onclick="showTab('messages',this)">Secure Messages <span id="cnt-messages" class="nav-count">0</span></button>
+    <button type="button" id="nav-letters" role="tab" aria-selected="false" aria-controls="tab-letters" tabindex="-1" class="nav-btn" data-tab="letters" onclick="showTab('letters',this)">Letters & Payments <span id="cnt-letters" class="nav-count">0</span></button>
+    <button type="button" id="nav-search" role="tab" aria-selected="false" aria-controls="tab-search" tabindex="-1" class="nav-btn" data-tab="search" onclick="showTab('search',this)">FTS5 Vault Search</button>
+    <button type="button" id="nav-hosting" role="tab" aria-selected="false" aria-controls="tab-hosting" tabindex="-1" class="nav-btn" data-tab="hosting" onclick="showTab('hosting',this)">Hosting & LAN QR</button>
+    <button type="button" id="nav-connect" role="tab" aria-selected="false" aria-controls="tab-connect" tabindex="-1" class="nav-btn" data-tab="connect" onclick="showTab('connect',this)">Connect Any AI</button>
   </aside>
 
-  <main class="main">
-    <section id="tab-overview" class="tab active">
+  <main id="main-content" tabindex="-1" class="main">
+    <section id="tab-overview" role="tabpanel" aria-labelledby="nav-overview" class="tab active">
       <div class="hero-banner">
         <div class="hero-copy">
           <h2>Local Sanctuary for Your VA Benefits & Healthcare</h2>
@@ -189,45 +197,46 @@ pre.code{background:#060c16;border:1px solid rgba(56,189,248,.22);border-radius:
       </div>
     </section>
 
-    <section id="tab-forms" class="tab">
+    <section id="tab-forms" role="tabpanel" aria-labelledby="nav-forms" class="tab">
       <div class="panel">
         <h3>VA Save-in-Progress Forms & Snapshots <button class="btn cyan" onclick="syncPortal(['forms'])">Refresh Forms</button></h3>
         <div class="list" id="formsList"></div>
       </div>
     </section>
 
-    <section id="tab-claims" class="tab">
+    <section id="tab-claims" role="tabpanel" aria-labelledby="nav-claims" class="tab">
       <div class="panel">
         <h3>Disability Ratings, Claims & Appeals <button class="btn cyan" onclick="syncPortal(['claims','appeals','ratings'])">Sync Claims</button></h3>
         <div class="list" id="claimsList"></div>
       </div>
     </section>
 
-    <section id="tab-appointments" class="tab">
+    <section id="tab-appointments" role="tabpanel" aria-labelledby="nav-appointments" class="tab">
       <div class="panel">
         <h3>VA Healthcare Appointments <button class="btn cyan" onclick="syncPortal(['appointments'])">Sync Appointments</button></h3>
         <div class="list" id="apptsList"></div>
       </div>
     </section>
 
-    <section id="tab-messages" class="tab">
+    <section id="tab-messages" role="tabpanel" aria-labelledby="nav-messages" class="tab">
       <div class="panel">
         <h3>My HealtheVet Secure Messages <button class="btn cyan" onclick="syncPortal(['secure_messages'])">Sync Messages</button></h3>
         <div class="list" id="msgsList"></div>
       </div>
     </section>
 
-    <section id="tab-letters" class="tab">
+    <section id="tab-letters" role="tabpanel" aria-labelledby="nav-letters" class="tab">
       <div class="panel">
         <h3>Official VA Benefit Letters & Read-Only Payment History <button class="btn cyan" onclick="syncPortal(['letters','payments','debts'])">Sync Letters & Payments</button></h3>
         <div class="list" id="lettersList"></div>
       </div>
     </section>
 
-    <section id="tab-search" class="tab">
+    <section id="tab-search" role="tabpanel" aria-labelledby="nav-search" class="tab">
       <div class="panel">
         <h3>Full-Text FTS5 Vault Search</h3>
         <div class="search-bar">
+          <label class="sr-only" for="searchInput">Search vaulted VA records</label>
           <input id="searchInput" placeholder="Search claims, appointments, secure messages, letters, forms, documents..." onkeydown="if(event.key==='Enter')runSearch()" />
           <button class="btn primary" onclick="runSearch()">Search</button>
         </div>
@@ -235,14 +244,14 @@ pre.code{background:#060c16;border:1px solid rgba(56,189,248,.22);border-radius:
       </div>
     </section>
 
-    <section id="tab-hosting" class="tab">
+    <section id="tab-hosting" role="tabpanel" aria-labelledby="nav-hosting" class="tab">
       <div class="panel">
         <h3>Hosting & Intranet (LAN) Access</h3>
         <div id="hostingBox" class="list"></div>
       </div>
     </section>
 
-    <section id="tab-connect" class="tab">
+    <section id="tab-connect" role="tabpanel" aria-labelledby="nav-connect" class="tab">
       <div class="panel">
         <h3>Connect Any AI (Hermes, Antigravity, Codex, Claude Code, VS Code, Scripts)</h3>
         <p style="color:var(--muted);font-size:13px">100% local MCP (`stdio`), standalone CLI (`roshi-va-cli`), and canonical HTTPS REST API (`https://roshi.va.local/`).</p>
@@ -323,10 +332,82 @@ function hideLoader() {
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function showTab(name, btn) {
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.remove('active');
+    b.setAttribute('aria-selected','false');
+    b.setAttribute('tabindex','-1');
+  });
   const el = document.getElementById('tab-'+name);
   if (el) el.classList.add('active');
-  if (btn) btn.classList.add('active');
+  const activeBtn = btn || document.querySelector('.nav-btn[data-tab="'+name+'"]');
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    activeBtn.setAttribute('aria-selected','true');
+    activeBtn.setAttribute('tabindex','0');
+  }
+}
+
+(function initVaTabKeyboard() {
+  const sidebar = document.querySelector('.sidebar[role="tablist"]');
+  if (!sidebar) return;
+  sidebar.addEventListener('keydown', (e) => {
+    const tabs = Array.from(sidebar.querySelectorAll('.nav-btn[role="tab"]'));
+    if (!tabs.length) return;
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx < 0) return;
+    const isRtl = document.documentElement.dir === 'rtl';
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + (isRtl ? tabs.length - 1 : 1)) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (idx + (isRtl ? 1 : tabs.length - 1)) % tabs.length;
+    else if (e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowUp') next = (idx + tabs.length - 1) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      const target = tabs[next];
+      showTab(target.getAttribute('data-tab'), target);
+      target.focus();
+    }
+  });
+})();
+
+function syncVaDashboardLocale() {
+  const supported = ['en','es','zh-Hans','hi','ar','pt','fr','ja','ko','de'];
+  const normalize = (raw) => {
+    if (!raw || typeof raw !== 'string') return null;
+    const t = raw.trim();
+    const exact = supported.find(s => s.toLowerCase() === t.toLowerCase());
+    if (exact) return exact;
+    try {
+      if (typeof Intl !== 'undefined' && typeof Intl.Locale === 'function') {
+        const loc = new Intl.Locale(t);
+        if ((loc.language || '').toLowerCase() === 'zh') return 'zh-Hans';
+        const base = (loc.language || '').toLowerCase();
+        if (supported.includes(base)) return base;
+      }
+    } catch (_) {}
+    const prefix = t.toLowerCase().split(/[-_]/)[0];
+    if (prefix === 'zh') return 'zh-Hans';
+    return supported.includes(prefix) ? prefix : null;
+  };
+  let q = null;
+  try {
+    const m = (window.location.search || '').match(/[?&]lang=([^&]+)/);
+    if (m && m[1]) q = normalize(decodeURIComponent(m[1]));
+  } catch (_) {}
+  let saved = null;
+  try { saved = normalize(window.localStorage.getItem('roshi_va_site_lang')); } catch (_) {}
+  let navPick = null;
+  const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (const tag of (prefs || [])) {
+    navPick = normalize(tag);
+    if (navPick) break;
+  }
+  const chosen = q || saved || navPick || 'en';
+  document.documentElement.lang = chosen;
+  document.documentElement.dir = chosen === 'ar' ? 'rtl' : 'ltr';
+  if (q) { try { window.localStorage.setItem('roshi_va_site_lang', chosen); } catch (_) {} }
 }
 
 function renderList(id, items, emptyMsg) {
@@ -456,6 +537,7 @@ async function setHosting(action) {
   await loadState();
 }
 
+syncVaDashboardLocale();
 loadState();
 </script>
 </body>
